@@ -1,0 +1,61 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "servico_1 (porta 5001)",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/servico_1/app.py",
+      "cwd": "${workspaceFolder}/servico_1",
+      "console": "integratedTerminal",
+      "env": {
+        "PYTHONUNBUFFERED": "1"
+      }
+    },
+    {
+      "name": "servico_2 (porta 5002)",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/servico_2/app.py",
+      "cwd": "${workspaceFolder}/servico_2",
+      "console": "integratedTerminal",
+      "env": {
+        "PYTHONUNBUFFERED": "1"
+      }
+    },
+    {
+      "name": "servico_3 (porta 5003)",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/servico_3/app.py",
+      "cwd": "${workspaceFolder}/servico_3",
+      "console": "integratedTerminal",
+      "env": {
+        "PYTHONUNBUFFERED": "1"
+      }
+    },
+    {
+      "name": "servico_4 (porta 5004)",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/servico_4/app.py",
+      "cwd": "${workspaceFolder}/servico_4",
+      "console": "integratedTerminal",
+      "env": {
+        "PYTHONUNBUFFERED": "1"
+      }
+    }
+  ],
+  "compounds": [
+    {
+      "name": "Iniciar os 4 serviços",
+      "configurations": [
+        "servico_1 (porta 5001)",
+        "servico_2 (porta 5002)",
+        "servico_3 (porta 5003)",
+        "servico_4 (porta 5004)"
+      ],
+      "stopAll": true
+    }
+  ]
+}

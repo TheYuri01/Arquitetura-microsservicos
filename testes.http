@@ -1,0 +1,143 @@
+# Testes do modelo de projeto (extensão REST Client, sem conta)
+# Clique em 'Send Request' acima de cada requisição. Inicie os 4 serviços antes.
+# Para testar no Render, troque os endereços abaixo pelos https://...onrender.com
+
+@s1 = http://127.0.0.1:5001
+@s2 = http://127.0.0.1:5002
+@s3 = http://127.0.0.1:5003
+@s4 = http://127.0.0.1:5004
+
+##########  servico_1  ##########
+
+### Health (servico_1)
+GET {{s1}}/api/health
+
+### Criar registro (servico_1)
+POST {{s1}}/api/registros
+Content-Type: application/json
+
+{
+  "nome": "Exemplo novo"
+}
+
+### Listar (servico_1)
+GET {{s1}}/api/registros
+
+### Buscar 1 (servico_1)
+GET {{s1}}/api/registros/1
+
+### Atualizar 1 (servico_1)
+PUT {{s1}}/api/registros/1
+Content-Type: application/json
+
+{
+  "nome": "Nome alterado"
+}
+
+### Inativar 1 (servico_1)
+PATCH {{s1}}/api/registros/1/inativar
+
+### Esta ativo? 1 (servico_1)
+GET {{s1}}/api/registros/1/ativo
+
+##########  servico_2  ##########
+
+### Health (servico_2)
+GET {{s2}}/api/health
+
+### Criar registro (servico_2)
+POST {{s2}}/api/registros
+Content-Type: application/json
+
+{
+  "nome": "Exemplo novo"
+}
+
+### Listar (servico_2)
+GET {{s2}}/api/registros
+
+### Buscar 1 (servico_2)
+GET {{s2}}/api/registros/1
+
+### Atualizar 1 (servico_2)
+PUT {{s2}}/api/registros/1
+Content-Type: application/json
+
+{
+  "nome": "Nome alterado"
+}
+
+### Inativar 1 (servico_2)
+PATCH {{s2}}/api/registros/1/inativar
+
+### Esta ativo? 1 (servico_2)
+GET {{s2}}/api/registros/1/ativo
+
+##########  servico_3  ##########
+
+### Health (servico_3)
+GET {{s3}}/api/health
+
+### Criar registro (servico_3)
+POST {{s3}}/api/registros
+Content-Type: application/json
+
+{
+  "nome": "Exemplo novo"
+}
+
+### Listar (servico_3)
+GET {{s3}}/api/registros
+
+### Buscar 1 (servico_3)
+GET {{s3}}/api/registros/1
+
+### Atualizar 1 (servico_3)
+PUT {{s3}}/api/registros/1
+Content-Type: application/json
+
+{
+  "nome": "Nome alterado"
+}
+
+### Inativar 1 (servico_3)
+PATCH {{s3}}/api/registros/1/inativar
+
+### Esta ativo? 1 (servico_3)
+GET {{s3}}/api/registros/1/ativo
+
+##########  servico_4  ##########
+
+### Health (servico_4)
+GET {{s4}}/api/health
+
+### Criar registro (servico_4)
+POST {{s4}}/api/registros
+Content-Type: application/json
+
+{
+  "nome": "Exemplo novo"
+}
+
+### Listar (servico_4)
+GET {{s4}}/api/registros
+
+### Buscar 1 (servico_4)
+GET {{s4}}/api/registros/1
+
+### Atualizar 1 (servico_4)
+PUT {{s4}}/api/registros/1
+Content-Type: application/json
+
+{
+  "nome": "Nome alterado"
+}
+
+### Inativar 1 (servico_4)
+PATCH {{s4}}/api/registros/1/inativar
+
+### Esta ativo? 1 (servico_4)
+GET {{s4}}/api/registros/1/ativo
+
+##########  Integrações (monte os seus testes aqui)  ##########
+
