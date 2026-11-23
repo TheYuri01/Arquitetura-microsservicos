@@ -1,143 +1,206 @@
-# Testes do modelo de projeto (extensão REST Client, sem conta)
-# Clique em 'Send Request' acima de cada requisição. Inicie os 4 serviços antes.
 # Para testar no Render, troque os endereços abaixo pelos https://...onrender.com
-
 @s1 = http://127.0.0.1:5001
 @s2 = http://127.0.0.1:5002
 @s3 = http://127.0.0.1:5003
 @s4 = http://127.0.0.1:5004
 
-##########  servico_1  ##########
+############################################################
+# 1. CRUD de cada serviço
+############################################################
 
-### Health (servico_1)
-GET {{s1}}/api/health
+### [Tutores] Listar
+GET {{s1}}/api/tutores
 
-### Criar registro (servico_1)
-POST {{s1}}/api/registros
+### [Tutores] Criar
+POST {{s1}}/api/tutores
 Content-Type: application/json
 
 {
-  "nome": "Exemplo novo"
+  "nome": "Diego Pereira",
+  "telefone": "(48) 99999-0004",
+  "email": "diego@exemplo.com"
 }
 
-### Listar (servico_1)
-GET {{s1}}/api/registros
-
-### Buscar 1 (servico_1)
-GET {{s1}}/api/registros/1
-
-### Atualizar 1 (servico_1)
-PUT {{s1}}/api/registros/1
+### [Tutores] Atualizar
+PUT {{s1}}/api/tutores/1
 Content-Type: application/json
 
 {
-  "nome": "Nome alterado"
+  "telefone": "(48) 98888-0001"
 }
 
-### Inativar 1 (servico_1)
-PATCH {{s1}}/api/registros/1/inativar
-
-### Esta ativo? 1 (servico_1)
-GET {{s1}}/api/registros/1/ativo
-
-##########  servico_2  ##########
-
-### Health (servico_2)
-GET {{s2}}/api/health
-
-### Criar registro (servico_2)
-POST {{s2}}/api/registros
+### [Tutores] Validação (nome obrigatório -> 400)
+POST {{s1}}/api/tutores
 Content-Type: application/json
 
 {
-  "nome": "Exemplo novo"
+  "telefone": "123"
 }
 
-### Listar (servico_2)
-GET {{s2}}/api/registros
+### [Pets] Listar
+GET {{s2}}/api/pets
 
-### Buscar 1 (servico_2)
-GET {{s2}}/api/registros/1
-
-### Atualizar 1 (servico_2)
-PUT {{s2}}/api/registros/1
+### [Pets] Criar (valida o tutor no serviço de tutores)
+POST {{s2}}/api/pets
 Content-Type: application/json
 
 {
-  "nome": "Nome alterado"
+  "nome": "Bolinha",
+  "especie": "Cachorro",
+  "raca": "Poodle",
+  "tutor_id": 2
 }
 
-### Inativar 1 (servico_2)
-PATCH {{s2}}/api/registros/1/inativar
-
-### Esta ativo? 1 (servico_2)
-GET {{s2}}/api/registros/1/ativo
-
-##########  servico_3  ##########
-
-### Health (servico_3)
-GET {{s3}}/api/health
-
-### Criar registro (servico_3)
-POST {{s3}}/api/registros
+### [Pets] Criar com tutor inexistente (-> 404 vindo de tutores)
+POST {{s2}}/api/pets
 Content-Type: application/json
 
 {
-  "nome": "Exemplo novo"
+  "nome": "Fantasma",
+  "especie": "Gato",
+  "tutor_id": 999
 }
 
-### Listar (servico_3)
-GET {{s3}}/api/registros
-
-### Buscar 1 (servico_3)
-GET {{s3}}/api/registros/1
-
-### Atualizar 1 (servico_3)
-PUT {{s3}}/api/registros/1
+### [Pets] Criar com tutor inativo (-> 409)
+POST {{s2}}/api/pets
 Content-Type: application/json
 
 {
-  "nome": "Nome alterado"
+  "nome": "Pipoca",
+  "especie": "Gato",
+  "tutor_id": 3
 }
 
-### Inativar 1 (servico_3)
-PATCH {{s3}}/api/registros/1/inativar
+### [Veterinarios] Listar
+GET {{s3}}/api/veterinarios
 
-### Esta ativo? 1 (servico_3)
-GET {{s3}}/api/registros/1/ativo
-
-##########  servico_4  ##########
-
-### Health (servico_4)
-GET {{s4}}/api/health
-
-### Criar registro (servico_4)
-POST {{s4}}/api/registros
+### [Veterinarios] Criar
+POST {{s3}}/api/veterinarios
 Content-Type: application/json
 
 {
-  "nome": "Exemplo novo"
+  "nome": "Dra. Helena Castro",
+  "crmv": "SC-1004",
+  "especialidade": "Cardiologia"
 }
 
-### Listar (servico_4)
-GET {{s4}}/api/registros
+### [Consultas] Listar
+GET {{s4}}/api/consultas
 
-### Buscar 1 (servico_4)
-GET {{s4}}/api/registros/1
+############################################################
+# 2. INTEGRAÇÕES
+############################################################
 
-### Atualizar 1 (servico_4)
-PUT {{s4}}/api/registros/1
+### BUSCA 1 (GET) - Consultar pet exibe os dados do tutor (pets -> tutores)
+GET {{s2}}/api/pets/1
+
+### BUSCA 2 e 3 (GET) + ALTERAÇÃO (PATCH) - Cadastrar consulta
+# consultas -> pets (valida pet ativo) | consultas -> veterinarios (valida ativo)
+# consultas -> tutores (PATCH: soma o valor na dívida do tutor)
+POST {{s4}}/api/consultas
 Content-Type: application/json
 
 {
-  "nome": "Nome alterado"
+  "pet_id": 1,
+  "veterinario_id": 1,
+  "data": "2026-12-01",
+  "motivo": "Vacina anual",
+  "valor": 120.50
 }
 
-### Inativar 1 (servico_4)
-PATCH {{s4}}/api/registros/1/inativar
+### Conferir: a dívida do tutor 1 aumentou
+GET {{s1}}/api/tutores/1
 
-### Esta ativo? 1 (servico_4)
-GET {{s4}}/api/registros/1/ativo
+### Segunda consulta (a dívida acumula)
+POST {{s4}}/api/consultas
+Content-Type: application/json
 
-##########  Integrações (monte os seus testes aqui)  ##########
+{
+  "pet_id": 2,
+  "veterinario_id": 2,
+  "data": "2026-12-02",
+  "motivo": "Alergia de pele",
+  "valor": 200
+}
 
+### Conferir a dívida novamente
+GET {{s1}}/api/tutores/1
+
+### Cancelar consulta (abate a dívida no tutor, com novas tentativas)
+PATCH {{s4}}/api/consultas/1/cancelar
+
+### Conferir a dívida após o cancelamento
+GET {{s1}}/api/tutores/1
+
+############################################################
+# 3. REGRAS DE NEGÓCIO (erros esperados)
+############################################################
+
+### Pet inativo (-> 409)
+POST {{s4}}/api/consultas
+Content-Type: application/json
+
+{
+  "pet_id": 4,
+  "veterinario_id": 1,
+  "data": "2026-12-03",
+  "valor": 100
+}
+
+### Veterinário inativo (-> 409)
+POST {{s4}}/api/consultas
+Content-Type: application/json
+
+{
+  "pet_id": 1,
+  "veterinario_id": 3,
+  "data": "2026-12-03",
+  "valor": 100
+}
+
+### Pet inexistente (-> 404 vindo de pets)
+POST {{s4}}/api/consultas
+Content-Type: application/json
+
+{
+  "pet_id": 999,
+  "veterinario_id": 1,
+  "data": "2026-12-03",
+  "valor": 100
+}
+
+### Remover tutor com dívida (-> 409)
+DELETE {{s1}}/api/tutores/1
+
+############################################################
+# 4. FALHAS ENTRE SERVIÇOS
+# Antes de rodar: PARE o serviço indicado (feche o terminal dele).
+############################################################
+
+### [Pare o serviço de TUTORES] Cadastrar consulta -> 503 e a consulta é desfeita (rollback)
+POST {{s4}}/api/consultas
+Content-Type: application/json
+
+{
+  "pet_id": 3,
+  "veterinario_id": 1,
+  "data": "2026-12-04",
+  "valor": 90
+}
+
+### [Pare o serviço de TUTORES] Consultar pet -> 503 com mensagem clara
+GET {{s2}}/api/pets/1
+
+### Conferir: nenhuma consulta nova foi gravada na falha
+GET {{s4}}/api/consultas
+
+### [Pare o serviço de PETS] Cadastrar consulta -> 503 "Serviço 'pets' indisponível"
+POST {{s4}}/api/consultas
+Content-Type: application/json
+
+{
+  "pet_id": 1,
+  "veterinario_id": 1,
+  "data": "2026-12-04",
+  "valor": 90
+}
