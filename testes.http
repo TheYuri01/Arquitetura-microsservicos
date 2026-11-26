@@ -1,8 +1,8 @@
 # Para testar no Render, troque os endereços abaixo pelos https://...onrender.com
-@s1 = http://127.0.0.1:5001
-@s2 = http://127.0.0.1:5002
-@s3 = http://127.0.0.1:5003
-@s4 = http://127.0.0.1:5004
+@s1 = https://clinica-tutores.onrender.com
+@s2 = https://clinica-pets.onrender.com
+@s3 = https://clinica-veterinarios.onrender.com
+@s4 = https://clinica-consultas.onrender.com
 
 ############################################################
 # 1. CRUD de cada serviço
@@ -204,3 +204,19 @@ Content-Type: application/json
   "data": "2026-12-04",
   "valor": 90
 }
+
+### TESTE DE FALHA (Etapa 7 do projeto)
+# Objetivo: provar que o sistema responde com erro claro se um serviço cair.
+# Para simular: mude a variável PETS_URL no Render para uma URL falsa e rode esta requisição.
+# Resultado esperado: Status 503 com {"erro": "Serviço 'pets' indisponível..."} e a consulta NÃO é salva.
+POST {{s4}}/api/consultas
+Content-Type: application/json
+
+{
+  "pet_id": 1,
+  "veterinario_id": 1,
+  "data": "2026-12-01",
+  "motivo": "Teste de falha",
+  "valor": 150.0
+}
+
