@@ -17,6 +17,10 @@ def criar_app():
     from rotas import bp
     app.register_blueprint(bp)
 
+    @app.get("/api/health")
+    def health():
+        return {"status": "no ar", "servico": NOME}
+
     @app.before_request
     def _inicio():
         g.t0 = time.time()
