@@ -71,3 +71,14 @@ Dados de exemplo são criados automaticamente (tutores 1–3, pets 1–4, veteri
 Um Web Service por pasta: **Root Directory** = pasta do serviço; **Build** `pip install -r requirements.txt`; **Start** `gunicorn app:app`.
 Variáveis de ambiente (URLs públicas): em `servico_pets` → `TUTORES_URL`; em `servico_consultas` → `PETS_URL`, `VETERINARIOS_URL`, `TUTORES_URL`.
 No plano gratuito o serviço hiberna: faça a primeira chamada antes da demonstração.
+
+## Links do Projeto Publicado
+
+- **Repositório GitHub**: https://github.com/TheYuri01/Arquitetura-microsservicos
+- **Serviço de Tutores**: https://clinica-tutores.onrender.com
+- **Serviço de Pets**: https://clinica-pets.onrender.com
+- **Serviço de Veterinários**: https://clinica-veterinarios.onrender.com
+- **Serviço de Consultas**: https://clinica-consultas.onrender.com
+
+Para testar se a API está funcionando, cole a url no navegador e adicione ao final dela: /api/health
+Por exemplo: https://clinica-consultas.onrender.com/api/health
